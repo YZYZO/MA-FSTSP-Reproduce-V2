@@ -1,0 +1,59 @@
+version: 2
+
+# 这里只配置数据文件和固定实例参数，不参与实验函数查找或动态分发。
+# 需要运行哪些地图，请直接修改 experiments.py 的 main() 调用位置。
+datasets:
+  small_boston:
+    display_name: Small Boston
+    path: datasets/small_boston.graphml
+    depots: 2
+    drones_per_truck: 2
+    # 数据读取：problem.py::multiagent_instance_on_small_boston
+    # 实验调用：experiments.py::test_small_instance
+
+  manhattan_4k:
+    display_name: Manhattan 4k
+    path: datasets/manhatten.graphml
+    depots: 5
+    drones_per_truck: 3
+    # 数据读取：problem.py::multiagent_instance_on_manhattan
+    # 实验调用：experiments.py::test_manhattan
+
+  boston_8k:
+    display_name: Boston 8k
+    path: datasets/boston.graphml
+    depots: 10
+    drones_per_truck: 3
+    # 数据读取：problem.py::multiagent_instance_on_cambridge
+    # 实验调用：experiments.py::test_cambridge
+
+  nyc_54k:
+    display_name: NYC 54k
+    path: datasets/nyc.graphml
+    depots: 5
+    drones_per_truck: 3
+    # 数据读取：problem.py::multiagent_instance_on_nyc
+    # 实验调用：experiments.py::test_nyc（默认 main() 不调用）
+
+# 只保留论文的 STSP 算法及其参数。
+algorithm:
+  name: stsp
+  drone_distance_limit_km: 1.5
+  drone_speed_ratio: 1.6
+  theta: [0.5, 0.5]
+
+paper:
+  seed: 0
+  stop_on_error: true
+
+solver:
+  # 0 表示由 Gurobi 自动选择线程数。
+  time_limit_seconds: 7200
+  threads: 0
+  mip_gap: 0.0
+
+output:
+  root: result
+  save_solutions: true
+  save_instances: true
+  save_plots: true
